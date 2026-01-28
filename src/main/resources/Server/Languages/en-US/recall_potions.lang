@@ -1,0 +1,11 @@
+Home_Potion_Recall.name = Home Recall Potion
+Home_Potion_Recall.description = Teleports you to your home
+
+Spawn_Potion_Recall.name = Spawn Recall Potion
+Spawn_Potion_Recall.description = Teleports you to the spawn
+
+Death_Potion_Recall.name = Death Recall Potion
+Death_Potion_Recall.description = Teleports you to your last death position
+
+Bed_Potion_Recall.name = Bed Recall Potion
+Bed_Potion_Recall.description = Teleports you to your bed

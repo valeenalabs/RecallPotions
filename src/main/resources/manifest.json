@@ -1,0 +1,19 @@
+{
+  "Group": "dev.valeena",
+  "Name": "RecallPotions",
+  "Version": "1.0.0",
+  "Description": "Description of your plugin",
+  "Authors": [
+    {
+      "Name": "Valeena",
+      "Email": "valeena@mailbox.org",
+      "Url": "https://valeena.dev"
+    }
+  ],
+  "Website": "https://your-plugin-website.com",
+  "ServerVersion": "*",
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true,
+  "Main": "dev.valeena.RecallPotions"
+}

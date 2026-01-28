@@ -1,0 +1,13 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Items/Consumables/Consume_Recall_Potion_Success.ogg"
+      ],
+      "StartDelay": 0.1,
+      "Volume": 6
+    }
+  ],
+  "Volume": -2,
+  "PreventSoundInterruption": true
+}
