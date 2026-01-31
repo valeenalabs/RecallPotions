@@ -6,22 +6,21 @@ import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.Config;
-import dev.valeena.RecallPotionsConfig;
-import dev.valeena.commands.SetHomeRecallPotionPositionCommand;
-import dev.valeena.components.HomeRecallPosition;
-import dev.valeena.components.LastDeathPosition;
-import dev.valeena.interactions.BedPotionRecallInteraction;
-import dev.valeena.interactions.DeathPotionRecallInteraction;
-import dev.valeena.interactions.HomePotionRecallInteraction;
-import dev.valeena.interactions.SpawnPotionRecallInteraction;
+import dev.valeena.recallpotions.commands.SetHomeRecallPotionPositionCommand;
+import dev.valeena.recallpotions.components.HomeRecallPosition;
+import dev.valeena.recallpotions.components.LastDeathPosition;
+import dev.valeena.recallpotions.interactions.BedPotionRecallInteraction;
+import dev.valeena.recallpotions.interactions.DeathPotionRecallInteraction;
+import dev.valeena.recallpotions.interactions.HomePotionRecallInteraction;
+import dev.valeena.recallpotions.interactions.SpawnPotionRecallInteraction;
 
 import javax.annotation.Nonnull;
 
 public class RecallPotions extends JavaPlugin {
+	private static RecallPotions instance;
 	private final Config<RecallPotionsConfig> configWrapper = this.withConfig("RecallPotionsConfig", RecallPotionsConfig.CODEC);
 	private ComponentType<EntityStore, HomeRecallPosition> homeRecallPositionComponentType;
 	private ComponentType<EntityStore, LastDeathPosition> lastDeathPositionComponentType;
-	private static RecallPotions instance;
 
 	public RecallPotions(@Nonnull JavaPluginInit init) {
 		super(init);
@@ -46,7 +45,7 @@ public class RecallPotions extends JavaPlugin {
 
 		// Registering Codecs for Components
 		this.homeRecallPositionComponentType = this.getEntityStoreRegistry().registerComponent(HomeRecallPosition.class, "HomeRecallPotionPosition", HomeRecallPosition.CODEC);
-		this.lastDeathPositionComponentType =this.getEntityStoreRegistry().registerComponent(LastDeathPosition.class, "LastDeathPotionPosition", LastDeathPosition.CODEC);
+		this.lastDeathPositionComponentType = this.getEntityStoreRegistry().registerComponent(LastDeathPosition.class, "LastDeathPotionPosition", LastDeathPosition.CODEC);
 
 		// ** Registering Codecs for Interactions **
 
@@ -67,7 +66,7 @@ public class RecallPotions extends JavaPlugin {
 		return this.homeRecallPositionComponentType;
 	}
 
-	public  ComponentType<EntityStore, LastDeathPosition> getLastDeathPositionComponentType() {
+	public ComponentType<EntityStore, LastDeathPosition> getLastDeathPositionComponentType() {
 		return this.lastDeathPositionComponentType;
 	}
 }

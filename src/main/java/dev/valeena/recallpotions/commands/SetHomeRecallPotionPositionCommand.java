@@ -9,12 +9,10 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.permissions.HytalePermissions;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import dev.valeena.RecallPotions;
-import dev.valeena.RecallPotionsConfig;
-import dev.valeena.components.HomeRecallPosition;
+import dev.valeena.recallpotions.RecallPotions;
+import dev.valeena.recallpotions.components.HomeRecallPosition;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
 
 public class SetHomeRecallPotionPositionCommand extends AbstractPlayerCommand {
@@ -30,8 +28,7 @@ public class SetHomeRecallPotionPositionCommand extends AbstractPlayerCommand {
 			@NonNullDecl Store<EntityStore> store,
 			@NonNullDecl Ref<EntityStore> ref,
 			@NonNullDecl PlayerRef playerRef,
-			@NonNullDecl World world)
-	{
+			@NonNullDecl World world) {
 		Player player = store.getComponent(ref, Player.getComponentType());
 		TransformComponent transformComponent = store.getComponent(ref, TransformComponent.getComponentType());
 		HomeRecallPosition respawnPos = store.ensureAndGetComponent(ref, RecallPotions.get().getHomeRecallPositionComponentType());

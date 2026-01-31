@@ -7,21 +7,10 @@ import com.hypixel.hytale.component.Component;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import dev.valeena.RecallPotions;
+import dev.valeena.recallpotions.RecallPotions;
 import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 
 public class LastDeathPosition implements Component<EntityStore> {
-
-	public static ComponentType<EntityStore, LastDeathPosition> getComponentType() {
-		return RecallPotions.get().getLastDeathPositionComponentType();
-	}
-
-	private double x;
-	private double y;
-	private double z;
-	private float pitch;
-	private float yaw;
-	private float roll;
 
 	public static final BuilderCodec<LastDeathPosition> CODEC =
 			BuilderCodec.builder(LastDeathPosition.class, LastDeathPosition::new)
@@ -44,6 +33,12 @@ public class LastDeathPosition implements Component<EntityStore> {
 							(data, value) -> data.roll = value,
 							data -> data.roll)
 					.build();
+	private double x;
+	private double y;
+	private double z;
+	private float pitch;
+	private float yaw;
+	private float roll;
 
 	public LastDeathPosition() {
 	}
@@ -55,6 +50,10 @@ public class LastDeathPosition implements Component<EntityStore> {
 		this.pitch = clone.pitch;
 		this.yaw = clone.yaw;
 		this.roll = clone.roll;
+	}
+
+	public static ComponentType<EntityStore, LastDeathPosition> getComponentType() {
+		return RecallPotions.get().getLastDeathPositionComponentType();
 	}
 
 	public void set(Transform transform) {

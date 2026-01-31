@@ -13,7 +13,8 @@ public class RecallPotionsConfig {
 
 	private String commandName = "setrecallpos";
 
-	public RecallPotionsConfig() {}
+	public RecallPotionsConfig() {
+	}
 
 	public String getCommandName() {
 		return commandName;

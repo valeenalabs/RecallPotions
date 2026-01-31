@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import dev.valeena.components.LastDeathPosition;
+import dev.valeena.recallpotions.components.LastDeathPosition;
 import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 
 public class DeathPotionRecallInteraction extends SimpleInstantInteraction {

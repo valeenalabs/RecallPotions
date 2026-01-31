@@ -12,13 +12,6 @@ import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 
 @SuppressWarnings("deprecation")
 public class HomeRecallPosition implements Component<EntityStore> {
-	private double x;
-	private double y;
-	private double z;
-	private float pitch;
-	private float yaw;
-	private float roll;
-
 	public static final BuilderCodec<HomeRecallPosition> CODEC =
 			BuilderCodec.builder(HomeRecallPosition.class, HomeRecallPosition::new)
 					.addField(new KeyedCodec<>("X", Codec.DOUBLE),
@@ -40,7 +33,12 @@ public class HomeRecallPosition implements Component<EntityStore> {
 							(data, value) -> data.roll = value,
 							data -> data.roll)
 					.build();
-
+	private double x;
+	private double y;
+	private double z;
+	private float pitch;
+	private float yaw;
+	private float roll;
 
 
 	public HomeRecallPosition() {
@@ -77,7 +75,7 @@ public class HomeRecallPosition implements Component<EntityStore> {
 	}
 
 	public Vector3d getPosition() {
-		return new Vector3d(x, y,z);
+		return new Vector3d(x, y, z);
 	}
 
 	public Vector3f getRotation() {

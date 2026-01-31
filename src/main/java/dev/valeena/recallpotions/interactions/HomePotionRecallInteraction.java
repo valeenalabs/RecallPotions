@@ -14,8 +14,8 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import dev.valeena.RecallPotions;
-import dev.valeena.components.HomeRecallPosition;
+import dev.valeena.recallpotions.RecallPotions;
+import dev.valeena.recallpotions.components.HomeRecallPosition;
 import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 
 
