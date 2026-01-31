@@ -1,12 +1,11 @@
-package dev.valeena.interactions;
+package dev.valeena.recallpotions.interactions;
 
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.InteractionState;
+import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.protocol.InteractionType;
-import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.InteractionContext;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
@@ -14,11 +13,10 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import dev.valeena.components.LastDeathPosition;
 import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 
-public class DeathPotionRecallInteraction extends SimpleInstantInteraction {
-	public static final BuilderCodec<DeathPotionRecallInteraction> CODEC = BuilderCodec.builder(DeathPotionRecallInteraction.class, DeathPotionRecallInteraction::new, SimpleInstantInteraction.CODEC).build();
+public class SpawnPotionRecallInteraction extends SimpleInstantInteraction {
+	public static final BuilderCodec<SpawnPotionRecallInteraction> CODEC = BuilderCodec.builder(SpawnPotionRecallInteraction.class, SpawnPotionRecallInteraction::new, SimpleInstantInteraction.CODEC).build();
 
 	@Override
 	protected void firstRun(@NullableDecl InteractionType interactionType, @NullableDecl InteractionContext ctx, @NullableDecl CooldownHandler cooldownHandler) {
@@ -35,15 +33,14 @@ public class DeathPotionRecallInteraction extends SimpleInstantInteraction {
 
 		World world = buffer.getExternalData().getWorld();
 		Store<EntityStore> store = buffer.getExternalData().getStore();
-		LastDeathPosition lastDeathPosition = store.getComponent(ref, LastDeathPosition.getComponentType());
-		if (lastDeathPosition != null) {
+
+		Transform worldSpawnPoint = world.getWorldConfig().getSpawnProvider().getSpawnPoint(world, world.getWorldConfig().getUuid());
+
+		if (worldSpawnPoint != null) {
 			world.execute(() -> {
-				Teleport teleport = Teleport.createForPlayer(world, lastDeathPosition.get());
+				Teleport teleport = Teleport.createForPlayer(world, worldSpawnPoint.getPosition(), worldSpawnPoint.getRotation());
 				store.addComponent(ref, Teleport.getComponentType(), teleport);
 			});
-		} else {
-			player.sendMessage(Message.raw("You need to die before using this command!"));
-			ctx.getState().state = InteractionState.Skip;
 		}
 	}
 }

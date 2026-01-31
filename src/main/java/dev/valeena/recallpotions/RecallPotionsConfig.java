@@ -1,4 +1,4 @@
-package dev.valeena;
+package dev.valeena.recallpotions;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;

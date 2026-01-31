@@ -1,21 +1,17 @@
-package dev.valeena.components;
+package dev.valeena.recallpotions.components;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Component;
-import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.math.vector.Transform;
+import com.hypixel.hytale.math.vector.Vector3d;
+import com.hypixel.hytale.math.vector.Vector3f;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import dev.valeena.RecallPotions;
 import org.checkerframework.checker.nullness.compatqual.NullableDecl;
 
-public class LastDeathPosition implements Component<EntityStore> {
-
-	public static ComponentType<EntityStore, LastDeathPosition> getComponentType() {
-		return RecallPotions.get().getLastDeathPositionComponentType();
-	}
-
+@SuppressWarnings("deprecation")
+public class HomeRecallPosition implements Component<EntityStore> {
 	private double x;
 	private double y;
 	private double z;
@@ -23,8 +19,8 @@ public class LastDeathPosition implements Component<EntityStore> {
 	private float yaw;
 	private float roll;
 
-	public static final BuilderCodec<LastDeathPosition> CODEC =
-			BuilderCodec.builder(LastDeathPosition.class, LastDeathPosition::new)
+	public static final BuilderCodec<HomeRecallPosition> CODEC =
+			BuilderCodec.builder(HomeRecallPosition.class, HomeRecallPosition::new)
 					.addField(new KeyedCodec<>("X", Codec.DOUBLE),
 							(data, value) -> data.x = value,
 							data -> data.x)
@@ -45,16 +41,30 @@ public class LastDeathPosition implements Component<EntityStore> {
 							data -> data.roll)
 					.build();
 
-	public LastDeathPosition() {
+
+
+	public HomeRecallPosition() {
+		this.x = 0;
+		this.y = 0;
+		this.z = 0;
+		this.pitch = 0;
+		this.yaw = 0;
+		this.roll = 0;
 	}
 
-	public LastDeathPosition(LastDeathPosition clone) {
+	public HomeRecallPosition(HomeRecallPosition clone) {
 		this.x = clone.x;
 		this.y = clone.y;
 		this.z = clone.z;
 		this.pitch = clone.pitch;
 		this.yaw = clone.yaw;
 		this.roll = clone.roll;
+	}
+
+	@NullableDecl
+	@Override
+	public Component<EntityStore> clone() {
+		return new HomeRecallPosition(this);
 	}
 
 	public void set(Transform transform) {
@@ -66,10 +76,12 @@ public class LastDeathPosition implements Component<EntityStore> {
 		this.roll = transform.getRotation().getRoll();
 	}
 
-	@NullableDecl
-	@Override
-	public Component<EntityStore> clone() {
-		return new LastDeathPosition(this);
+	public Vector3d getPosition() {
+		return new Vector3d(x, y,z);
+	}
+
+	public Vector3f getRotation() {
+		return new Vector3f(pitch, yaw, roll);
 	}
 
 	public Transform get() {

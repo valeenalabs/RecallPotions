@@ -1,4 +1,4 @@
-package dev.valeena;
+package dev.valeena.recallpotions;
 
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
@@ -6,6 +6,7 @@ import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.Config;
+import dev.valeena.RecallPotionsConfig;
 import dev.valeena.commands.SetHomeRecallPotionPositionCommand;
 import dev.valeena.components.HomeRecallPosition;
 import dev.valeena.components.LastDeathPosition;

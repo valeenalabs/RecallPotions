@@ -1,4 +1,4 @@
-package dev.valeena.commands;
+package dev.valeena.recallpotions.commands;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
