@@ -3,7 +3,9 @@ name: CI
 on:
   push:
     tags:
-      - 'v1.*'
+      - 'v*'
+  release:
+    types: [published, edited, deleted]
 
 jobs:
   build:
