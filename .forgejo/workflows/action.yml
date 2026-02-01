@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [trunk]
+    tags:
+      - 'v*'
+  pull_request:
+    branches: [trunk]
+
+jobs:
+  build:
+    uses: valeena/hytale-plugin-workflows/.forgejo/workflows/plugin-ci.yml@main
+    secrets:
+      MAVEN_REPO_URL: ${{ screts.MAVEN_REPO_URL }}
+      MAVEN_USERNAME: ${{ secrets.MAVEN_USERNAME }}
+      MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
+      MAVEN_PUBLISH_URL: ${{ secrets.MAVEN_PUBLISH_URL }}
+      MAVEN_PUBLISH_USERNAME: ${{ secrets.MAVEN_PUBLISH_USERNAME }}
+      MAVEN_PUBLISH_PASSWORD: ${{ secrets.MAVEN_PUBLISH_PASSWORD }}
+      MODTALE_API_KEY: ${{ secrets.MODTALE_API_KEY }}
+      MODTALE_PROJECT_ID: ${{ secrets.MODTALE_PROJECT_ID }}
