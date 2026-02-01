@@ -15,5 +15,5 @@
   "OptionalDependencies": {},
   "DisabledByDefault": false,
   "IncludesAssetPack": true,
-  "Main": "dev.valeena.RecallPotions"
+  "Main": "dev.valeena.recallpotions.RecallPotions"
 }
