@@ -1,6 +1,6 @@
 on: [push]
 jobs:
   test:
-    run-ons: docker
+    runs-on: docker
     steps:
       - run: echo All Good!
