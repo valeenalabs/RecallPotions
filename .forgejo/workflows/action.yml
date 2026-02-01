@@ -11,4 +11,7 @@ on:
 jobs:
   build:
     uses: valeena/hytale-plugin-workflows/.forgejo/workflows/plugin-ci.yml@trunk
+    with:
+      java-version: "25"
+      artifact-retention-days: 7
     secrets: inherit
